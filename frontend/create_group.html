@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Criar Grupo - Connexa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">Home</a>
+    <a href="create_group.html">Criar Grupo</a>
+    <a id="nav-auth" href="login.html">Login</a>
+  </header>
+  <main>
+    <h1 class="logo">Connexa</h1>
+    <div class="form-box">
+      <h2>Criar Novo Grupo</h2>
+      <form id="createForm">
+        <label>Nome do grupo:</label>
+        <input type="text" name="name" required>
+        <label>Disciplina:</label>
+        <input type="text" name="subject" required>
+        <label>Tipo de encontro:</label>
+        <select name="meeting_type">
+          <option value="online">Online</option>
+          <option value="presencial">Presencial</option>
+          <option value="híbrido">Híbrido</option>
+        </select>
+        <label>Objetivo (opcional):</label>
+        <textarea name="goal"></textarea>
+        <label>Tags (separadas por vírgula):</label>
+        <input type="text" name="tags">
+        <div style="margin-top:12px;">
+          <button type="submit" class="btn">Criar Grupo</button>
+          <a href="index.html" class="btn btn-link">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script>
+    // keep same logic as original but simplified
+    document.getElementById('createForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const f = e.target;
+      const body = {
+        name: f.name.value,
+        subject: f.subject.value,
+        meeting_type: f.meeting_type.value,
+        tags: f.tags.value,
+        goal: f.goal.value
+      };
+      try{
+        const res = await fetch('/api/groups', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const j = await res.json();
+        if (res.ok) {
+          alert('Grupo criado com sucesso!');
+          window.location.href = 'index.html';
+        } else {
+          alert('Erro: ' + (j.error || JSON.stringify(j)));
+        }
+      }catch(err){
+        alert('Erro ao criar grupo: ' + err.message);
+      }
+    });
+
+    // update nav auth text if logged in
+    (function(){
+      const nav = document.getElementById('nav-auth');
+      const raw = localStorage.getItem('connexa_user');
+      if(raw){
+        nav.href = 'profile.html';
+        nav.textContent = 'Profile';
+      } else {
+        nav.href = 'login.html';
+        nav.textContent = 'Login';
+      }
+    })();
+  </script>
+</body>
+</html>

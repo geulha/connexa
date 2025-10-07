@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Connexa - Home</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header>
+    <a href="index.html">Home</a>
+    <a href="create_group.html">Criar Grupo</a>
+    <a id="nav-auth" href="login.html">Login</a>
+  </header>
+  <main>
+    <h1 class="logo">Connexa</h1>
+    <input id="search" placeholder="Pesquisar grupos..." />
+    <div id="board"></div>
+  </main>
+  <img id="mascote" src="img/mascote.png" alt="Mascote Connexa">
+  <script src="frontend.js"></script>
+
+<script>
+  (function(){
+    const nav = document.getElementById('nav-auth');
+    const raw = localStorage.getItem('connexa_user');
+    if(nav){
+      if(raw){
+        const u = JSON.parse(raw);
+        nav.href = 'profile.html';
+        nav.textContent = 'Profile';
+      } else {
+        nav.href = 'login.html';
+        nav.textContent = 'Login';
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>

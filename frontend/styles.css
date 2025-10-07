@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&display=swap');
+*{box-sizing:border-box;font-family:'Lexend',sans-serif}
+body{margin:0;background:linear-gradient(135deg,#e6f7ff 0%,#fff0f6 100%);color:#222;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+header{width:100%;background:rgba(255,255,255,0.8);backdrop-filter:blur(6px);box-shadow:0 2px 6px rgba(0,0,0,0.06);display:flex;justify-content:center;gap:1rem;padding:1rem;position:sticky;top:0;z-index:10}
+header a{text-decoration:none;color:#444;font-weight:500;transition:color .2s}
+header a:hover{color:#7c3aed}
+main{width:100%;max-width:1000px;padding:2rem;display:flex;flex-direction:column;gap:1.5rem}
+.card{background:white;border-radius:16px;padding:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,0.06);transition:transform .18s}
+.card:hover{transform:scale(1.02)}
+.form-box{background:white;border-radius:20px;box-shadow:0 6px 16px rgba(0,0,0,0.08);padding:2rem;width:100%;max-width:520px;display:flex;flex-direction:column;gap:1rem;align-self:center}
+input,select,button,textarea{font-size:1rem;padding:.8rem;border-radius:12px;border:1px solid #e8e8e8;width:100%}
+button{background:#7c3aed;color:white;border:none;cursor:pointer;font-weight:600;transition:background .18s}
+button:hover{background:#6d28d9}
+#board{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+#mascote{position:fixed;bottom:12px;right:12px;width:110px;opacity:.95;pointer-events:none}
+.members{display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem}
+.member{background:#f7f7ff;padding:.5rem;border-radius:8px;border:1px solid #f0efff}
+
+
+/* Gradient logo */
+.logo {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #7c3aed 0%, #ff49a8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  margin: 0.5rem 0;
+}
+header a#nav-auth {
+  margin-left: 1rem;
+  color: inherit;
+  text-decoration: none;
+}

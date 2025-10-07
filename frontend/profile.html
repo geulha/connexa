@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Profile - Connexa</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header><a href="index.html">Home</a><a id="nav-auth" href="login.html">Login</a></header>
+  <main>
+    <h2>Perfil</h2>
+    <div class="form-box" id="profileBox">
+      <!-- profile content -->
+    </div>
+  </main>
+  <script>
+    async function renderProfile(){
+      const p = document.getElementById('profileBox');
+      const raw = localStorage.getItem('connexa_user');
+      if(!raw){ window.location.href='login.html'; return; }
+      const user = JSON.parse(raw);
+      // Try to fetch latest info from server
+      try{
+        const r = await fetch('/api/users/' + user.id);
+        if(r.ok){
+          const fresh = await r.json();
+          // build UI without 'curso'
+          p.innerHTML = `
+            <p><strong>Nome:</strong> ${fresh.nome || user.nome}</p>
+            <p><strong>Email:</strong> ${fresh.email || user.email}</p>
+            <p><strong>Período:</strong> ${fresh.periodo || ''}</p>
+            <div style="margin-top:12px;">
+              <button id="logoutBtn" class="btn btn-warning">Logout</button>
+              <button id="delBtn" class="btn btn-danger">Excluir Conta</button>
+            </div>
+          `;
+        } else {
+          // fallback to local
+          p.innerHTML = '<p><strong>Nome:</strong> '+(user.nome||'')+'</p><p><strong>Email:</strong> '+(user.email||'')+'</p><div style="margin-top:12px;"><button id="logoutBtn" class="btn btn-warning">Logout</button><button id="delBtn" class="btn btn-danger">Excluir Conta</button></div>';
+        }
+      }catch(e){
+        p.innerHTML = '<p><strong>Nome:</strong> '+(user.nome||'')+'</p><p><strong>Email:</strong> '+(user.email||'')+'</p><div style="margin-top:12px;"><button id="logoutBtn" class="btn btn-warning">Logout</button><button id="delBtn" class="btn btn-danger">Excluir Conta</button></div>';
+      }
+
+      document.getElementById('logoutBtn').addEventListener('click', ()=>{
+        localStorage.removeItem('connexa_user');
+        alert('Logout realizado com sucesso!');
+        window.location.href = 'index.html';
+      });
+
+      document.getElementById('delBtn').addEventListener('click', async ()=>{
+        if(!confirm('Tem certeza que deseja excluir sua conta? Esta ação é irreversível.')) return;
+        try{
+          const r = await fetch('/api/users/'+user.id, {method:'DELETE'});
+          if(r.ok){ alert('Conta excluída'); localStorage.removeItem('connexa_user'); window.location.href='index.html'; }
+          else { const j=await r.json(); alert(JSON.stringify(j)); }
+        }catch(e){ alert('Erro: '+e.message); }
+      });
+    }
+    renderProfile();
+    // set nav auth text
+    (function(){
+      const nav = document.getElementById('nav-auth');
+      const raw = localStorage.getItem('connexa_user');
+      if(raw){
+        nav.href = 'profile.html';
+        nav.textContent = 'Profile';
+      } else {
+        nav.href = 'login.html';
+        nav.textContent = 'Login';
+      }
+    })();
+  </script>
+</body>
+</html>

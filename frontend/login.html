@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Login - Connexa</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header><a href="index.html">Home</a><a id="nav-auth" href="login.html">Login</a></header>
+  <main>
+    <div class="form-box">
+      <h2>Entrar</h2>
+      <form id="loginForm">
+        <input type="email" name="email" placeholder="Email institucional" required>
+        <input type="password" name="password" placeholder="Senha" required>
+        <button type="submit">Entrar</button>
+      </form>
+      <a href="reset_password.html" style="text-align:center;color:#7c3aed">Esqueci a senha</a>
+      <button onclick="window.location.href='register.html'">Criar Conta</button>
+    </div>
+  </main>
+  <img id="mascote" src="img/mascote.png" alt="Mascote">
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const f=e.target;
+      const res=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value,password:f.password.value})});
+      const j=await res.json();
+      if(res.ok){ alert('Logado: '+j.user.nome); localStorage.setItem('connexa_user', JSON.stringify(j.user)); window.location.href='index.html'; }
+      else alert(JSON.stringify(j));
+    });
+  </script>
+</body>
+</html>

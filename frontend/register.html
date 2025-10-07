@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Cadastro - Connexa</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header><a href="index.html">Home</a></header>
+  <main>
+    <div class="form-box">
+      <h2>Criar Conta</h2>
+      <form id="regForm">
+        <input name="nome" placeholder="Nome completo" required>
+        <input type="email" name="email" placeholder="Email institucional" required>
+        <input type="password" name="senha" placeholder="Senha" required>
+        <label>Pergunta de segurança</label>
+        <select name="pergunta_seg" required>
+          <option>Qual o nome do seu primeiro animal de estimação?</option>
+          <option>Qual é o nome da sua escola do ensino fundamental?</option>
+          <option>Em que cidade sua mãe nasceu?</option>
+          <option>Qual é o seu filme favorito?</option>
+          <option>Qual é o nome do seu melhor amigo de infância?</option>
+        </select>
+        <input name="resposta_seg" placeholder="Resposta da pergunta de segurança" required>
+        <button type="submit">Cadastrar</button>
+      </form>
+    </div>
+  </main>
+  <script>
+    document.getElementById('regForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const f=e.target;
+      const body={nome:f.nome.value,email:f.email.value,senha:f.senha.value,pergunta_seg:f.pergunta_seg.value,resposta_seg:f.resposta_seg.value};
+      const res=await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+      const j=await res.json();
+      if(res.ok){ alert('Usuário criado'); window.location.href='login.html'; }
+      else alert(JSON.stringify(j));
+    });
+  </script>
+</body>
+</html>

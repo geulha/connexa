@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Grupo - Connexa</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header><a href="index.html">Home</a></header>
+  <main>
+    <div id="group" class="card"></div>
+    <div id="members" class="card"><h3>Membros</h3><div id="memberList" class="members"></div></div>
+  </main>
+  <script>
+    const user = JSON.parse(localStorage.getItem('connexa_user') || 'null');
+    async function load() {
+      const params=new URLSearchParams(location.search);
+      const id=params.get('id')||1;
+      const res=await fetch('/api/groups/'+id);
+      const g=await res.json();
+      const groupDiv = document.getElementById('group');
+      groupDiv.innerHTML = '<h2>'+g.name+'</h2><p>'+g.subject+' • '+(g.meeting_type||'')+'</p><button id="joinBtn">Participar</button>';
+      // members
+      const memRes = await fetch('/api/groups/'+id+'/members');
+      const mem = await memRes.json();
+      const list = document.getElementById('memberList');
+      list.innerHTML = '';
+      mem.forEach(m=>{ const el = document.createElement('div'); el.className='member'; el.innerText = m.nome; list.appendChild(el); });
+      // join button handler
+      document.getElementById('joinBtn').addEventListener('click', async ()=>{
+        if(!user){ alert('Faça login para participar'); window.location.href='login.html'; return; }
+        const r = await fetch('/api/groups/'+id+'/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user_id:user.id})});
+        const j = await r.json();
+        if(r.ok){ alert('Solicitação processada'); load(); } else alert(JSON.stringify(j));
+      });
+    }
+    load();
+  </script>
+</body>
+</html>
